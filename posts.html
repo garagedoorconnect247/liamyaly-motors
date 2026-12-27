@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פוסטים לדוגמה לפייסבוק | ליאם ויהלי מוטורס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b0d1c;--gold:#b08d57;--bg:#f6efe4;--mut:#75666a;--line:#eadfce}
+*{box-sizing:border-box}
+body{margin:0;font-family:Alef,Arial,sans-serif;background:var(--bg);color:#1b1d21;line-height:1.55}
+header{background:var(--ink);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem;font-weight:900}
+header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:560px;color:#cfd1d5}
+header a{display:inline-block;margin-top:14px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:10px}
+main{max-width:520px;margin:0 auto;padding:22px 14px 50px}
+.day{font-weight:700;color:var(--mut);margin:22px 4px 8px;font-size:.92rem}
+.post{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(18,20,23,.07)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.top b{display:block;line-height:1.2}
+.top small{color:var(--mut)}
+.txt{padding:0 14px 12px;white-space:pre-line}
+.post img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e4e1dc}
+.acts{display:flex;justify-content:space-around;padding:10px;border-top:1px solid var(--line);color:var(--mut);font-weight:500;font-size:.92rem}
+footer{text-align:center;color:var(--mut);font-size:.88rem;padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header>
+ <h1>שבוע של פוסטים <span>לדוגמה</span></h1>
+ <p>כך ייראה עמוד הפייסבוק של ליאם ויהלי מוטורס: פוסט כל יום, עם רכב אמיתי מהמגרש.</p>
+ <a href="/">← לאתר</a>
+</header>
+<main id="feed"></main>
+<footer>הפוסטים הם דוגמה בלבד ולא פורסמו. המחירים והפרטים לפי המודעות ביד2.</footer>
+<script>
+const IMG='https://img.yad2.co.il/Pic/';
+const POSTS=[
+{id:"p1",day:"יום ראשון",img:"202605/31/1_8/o/y2_1pa_010673_20260531130631",alt:"ניסאן סנטרה 2021 אפורה",
+ txt:`רק 26,000 ק״מ 😮
+
+ניסאן סנטרה 2021, אוטומטית
+משפחתית מרווחת עם תא מטען גדול,
+מפתח חכם ומצלמת רוורס.
+
+💰 63,000 ₪ · אפשרויות מימון
+📍 פתח תקווה
+📞 053-6834236`},
+{id:"p2",day:"יום שני",img:"202612/08/1_3/o/y2_1pa_010818_20261208153143",alt:"רנו קוליאוס 2021 אפור",
+ txt:`⭐ יד ראשונה פרטית
+
+רנו קוליאוס 2021, דיזל אוטומט
+ספר טיפולים מלא, טופל במוסך מורשה בלבד.
+גג שמש פנורמי.
+
+💰 55,000 ₪ · גם בטרייד אין
+📞 053-6834236`},
+{id:"p3",day:"יום שלישי",img:"202607/21/1_8/o/y2_1pa_010571_20260721114458",alt:"יונדאי i20 2021 לבנה",
+ txt:`רכב ראשון? רכב שני למשפחה? 🚗
+
+יונדאי i20 2021 · יד ראשונה פרטית · 59,000 ₪
+קיה פיקנטו 2020 · יד ראשונה פרטית · 49,000 ₪
+
+שתיהן אוטומטיות וחסכוניות.
+📞 053-6834236`},
+{id:"p4",day:"יום רביעי",img:"202612/22/1_3/o/y2_1pa_010502_20261222231625",alt:"ניסאן אקס טרייל 2018 לבן",
+ txt:`7 מקומות, 4X4, גג שמש 👨‍👩‍👧‍👦
+
+ניסאן אקס טרייל 2018, דיזל
+יד ראשונה פרטית · טסט עד 09/2027
+
+💰 55,000 ₪ · מימון וטרייד אין
+📍 פתח תקווה · 📞 053-6834236`},
+{id:"p5",day:"יום חמישי",img:"202610/25/1_8/o/y2_1pa_010882_20261025150433",alt:"פיאט 500 חשמלית 2023",
+ txt:`חשמלית, קטנה ועם גג נפתח ⚡
+
+פיאט 500 חשמלית 2023
+49,000 ק״מ · יד שנייה פרטית
+
+💰 68,000 ₪
+
+ליאם ויהלי מוטורס – קנייה, מכירה, מימון וטרייד אין.
+סופ״ש נעים 🙂
+📞 053-6834236`}
+];
+document.getElementById('feed').innerHTML=POSTS.map(p=>`<div class="day">${p.day}</div><article class="post" id="${p.id}"><div class="top"><div class="av">ל</div><div><b>ליאם ויהלי מוטורס</b><small>${p.day} · 🌐</small></div></div><div class="txt"></div><img loading="lazy" src="${IMG+p.img}.jpeg" alt="${p.alt}"><div class="acts"><span>👍 לייק</span><span>💬 תגובה</span><span>↗ שיתוף</span></div></article>`).join('');
+POSTS.forEach(p=>document.querySelector('#'+p.id+' .txt').textContent=p.txt);
+</script>
+</body>
+</html>
